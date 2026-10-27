@@ -14,15 +14,16 @@ import ipcard1 from "../assets/ipcard1.jpg";
 import ipcard2 from "../assets/ipcard2.jpg";
 import ipcard3 from "../assets/ipcard3.jpg";
 
-import { useGSAP } from "@gsap/react";
-import { productAnimation } from "../animations/productAnimation";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
+import { useIPhonePageAnimations } from "../animations/pages/iphone";
 
-export default function iPhone() {
-  useGSAP(() => {
-    productAnimation();
-  });
+export default function IPhonePage() {
+  const pageRef = useRef(null);
+
+  useIPhonePageAnimations(pageRef);
   return (
-    <main className="animate-home">
+    <main ref={pageRef} className="animate-home">
       <section className="h-100 bg-white">
         <h1 className="iphone-title pl-10 pt-10 text-6xl sm:text-7xl md:text-8xl ">
           iPhone
@@ -58,26 +59,29 @@ export default function iPhone() {
       <div className="h-16 bg-gradient-to-b from-gray-100 to-white" />
 
       <section className="iphone-card-section flex h-300 flex-col justify-center gap-10 pt-10">
-        <section className="iphone-card-section py-10">
+        <div className="py-10">
           <div className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-6 px-10 [&::-webkit-scrollbar]:hidden lg:gap-25 lg:justify-center ">
             {/* Card 1 */}
             <div className="iphone-card h-110 w-60 sm:w-70 md:w-85 shrink-0 snap-center bg-gray-100 rounded-3xl pb-6 flex flex-col justify-between overflow-hidden">
               <div>
                 <img
                   src={ipcard1}
-                  alt=""
+                  alt="iPhone 17 Pro"
                   className="h-60 w-full object-cover rounded-t-3xl"
                 />
-                <h1 className="px-5 pt-3 text-xl font-semibold">
+                <h2 className="px-5 pt-3 text-xl font-semibold">
                   iPhone 17 Pro
-                </h1>
+                </h2>
                 <p className="px-5 pt-1 text-gray-500">manteppp. anjay</p>
               </div>
 
               <div className="px-5">
-                <button className="btn rounded-full bg-black px-5 py-2 text-sm text-white cursor-pointer">
-                  Buy Now
-                </button>
+                <Link
+                  to="/store"
+                  className="btn inline-block rounded-full bg-black px-5 py-2 text-sm text-white"
+                >
+                  Explore in Store
+                </Link>
               </div>
             </div>
 
@@ -86,17 +90,20 @@ export default function iPhone() {
               <div>
                 <img
                   src={ipcard2}
-                  alt=""
+                  alt="iPhone Air"
                   className="h-60 w-full object-cover rounded-t-3xl"
                 />
-                <h1 className="px-5 pt-3 text-xl font-semibold">iPhone Air</h1>
+                <h2 className="px-5 pt-3 text-xl font-semibold">iPhone Air</h2>
                 <p className="px-5 pt-1 text-gray-500">manteppp. anjay</p>
               </div>
 
               <div className="px-5">
-                <button className="btn rounded-full bg-black px-5 py-2 text-sm text-white cursor-pointer">
-                  Buy Now
-                </button>
+                <Link
+                  to="/store"
+                  className="btn inline-block rounded-full bg-black px-5 py-2 text-sm text-white"
+                >
+                  Explore in Store
+                </Link>
               </div>
             </div>
 
@@ -105,23 +112,26 @@ export default function iPhone() {
               <div>
                 <img
                   src={ipcard3}
-                  alt=""
+                  alt="iPhone 17"
                   className="h-60 w-full object-cover rounded-t-3xl"
                 />
-                <h1 className="px-5 pt-3 text-xl font-semibold">iPhone 17</h1>
+                <h2 className="px-5 pt-3 text-xl font-semibold">iPhone 17</h2>
                 <p className="px-5 pt-1 text-sm text-gray-500">
                   Pro. Powerful. Titanium.
                 </p>
               </div>
 
               <div className="px-5">
-                <button className="btn rounded-full bg-black px-5 py-2 text-sm text-white cursor-pointer">
-                  Buy Now
-                </button>
+                <Link
+                  to="/store"
+                  className="btn inline-block rounded-full bg-black px-5 py-2 text-sm text-white"
+                >
+                  Explore in Store
+                </Link>
               </div>
             </div>
           </div>
-        </section>
+        </div>
 
         <div className="rounded-lg mt-10">
           <h2 className=" text-3xl sm:text-5xl md:text-7xl text-center py-10 px-10 tracking-[1em]">

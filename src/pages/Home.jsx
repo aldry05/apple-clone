@@ -1,28 +1,16 @@
-import { useEffect } from "react";
-import gsap from "gsap";
+import { useRef } from "react";
 import iklan from "../assets/iklan.mp4";
+import { useHomePageAnimations } from "../animations/pages/home";
 
-export default function iPhone() {
-  useEffect(() => {
-    gsap.fromTo(
-      ".animate-home",
-      {
-        y: 200,
-        opacity: -2,
-      },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 2,
-        ease: "power3.out",
-      },
-    );
-  }, []);
+export default function HomePage() {
+  const pageRef = useRef(null);
+
+  useHomePageAnimations(pageRef);
 
   return (
-    <main className="animate-home">
+    <main ref={pageRef} className="animate-home">
       <section className="h-200 flex justify-center items-center bg-white">
-        <h1 className="iphone-title pl-25 pt-10 font-[Luxurious_Script] text-9xl font-light">
+        <h1 className="iphone-title px-6 pt-10 text-center text-6xl font-light sm:text-8xl">
           welcome to Apple site
         </h1>
       </section>
@@ -31,7 +19,7 @@ export default function iPhone() {
 
       <section className="h-200 bg-gray-100">
         <video
-          className=" w-fullh-full object-cover"
+          className="h-full w-full object-cover"
           src={iklan}
           autoPlay
           muted

@@ -1,30 +1,15 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
-import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { Suspense, useMemo, useRef } from "react";
+import { useMacModelAnimation } from "../animations/three/macModel";
+import ModelLoadingFallback from "./ModelLoadingFallback";
 
-function Mac() {
-  const { scene } = useGLTF("/models/mac1.glb");
-  const modelRef = useRef();
+function MacModel() {
+  const { scene: sourceScene } = useGLTF("/models/mac1.glb");
+  const scene = useMemo(() => sourceScene.clone(true), [sourceScene]);
+  const modelRef = useRef(null);
 
-  useGSAP(() => {
-    gsap.set(modelRef.current.rotation, {
-      x: 0,
-      y: 0,
-      z: 0,
-    });
-
-    // MacBook bergerak menjadi sedikit nukik + serong
-    gsap.to(modelRef.current.rotation, {
-      x: 0.8,
-      y: -0.25,
-      z: -0.12,
-      duration: 2,
-
-      ease: "power3.inOut",
-    });
-  });
+  useMacModelAnimation(modelRef);
 
   return (
     <primitive
@@ -38,13 +23,12 @@ function Mac() {
 
 export default function Mac3D() {
   return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 45 }}>
+    <Canvas camera={{ position: [0, 0, 6], fov: 45 }} dpr={[1, 1.5]}>
       <ambientLight intensity={1} />
-
       <directionalLight position={[5, 5, 5]} intensity={3} />
-
-      <Mac />
-
+      <Suspense fallback={<ModelLoadingFallback />}>
+        <MacModel />
+      </Suspense>
       <OrbitControls
         enableZoom={false}
         enablePan={false}

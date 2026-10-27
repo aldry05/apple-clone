@@ -7,7 +7,7 @@ export default function ProductCard({
     <div className="flex flex-col items-center hover:scale-105">
       <img src={image} alt={name} className={imageClass} />
 
-      <h1 className="mt-3 text-sm font-light">{name}</h1>
+      <h2 className="mt-3 text-sm font-light">{name}</h2>
     </div>
   );
 }

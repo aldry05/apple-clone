@@ -1,72 +1,100 @@
-import { FaApple, FaSearch } from "react-icons/fa";
+import { useRef, useState } from "react";
+import { FaApple, FaBars, FaSearch, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { useState } from "react";
 
-import { componentsAnimation } from "../animations/componentsAnimation";
+import { navigationItems } from "../data/navigation";
+import { useNavbarEntranceAnimation } from "../animations/components/navbar";
+
+function NavigationLinks({ onNavigate, className = "" }) {
+  return (
+    <div className={className}>
+      {navigationItems.map((item) => (
+        <Link
+          key={item.path}
+          to={item.path}
+          onClick={onNavigate}
+          className="rounded-lg p-2 text-sm hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          {item.name}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [quickLinksOpen, setQuickLinksOpen] = useState(false);
+  const navRef = useRef(null);
 
-  const menu = [
-    { name: "Store", path: "/store" },
-    { name: "Mac", path: "/mac" },
-    { name: "iPad", path: "/ipad" },
-    { name: "iPhone", path: "/iphone" },
-    { name: "Watch", path: "/watch" },
-    { name: "AirPods", path: "/airpods" },
-    { name: "TV & Home", path: "/tv-home" },
-    { name: "Entertainment", path: "/entertainment" },
-    { name: "Accessories", path: "/accessories" },
-    { name: "Support", path: "/support" },
-  ];
+  useNavbarEntranceAnimation(navRef);
 
-  useGSAP(() => {
-    componentsAnimation();
-  });
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setQuickLinksOpen(false);
+  };
 
   return (
-    <nav className="navbar fixed top-0 left-0 z-50 h-11 w-full bg-gray-50 px-4 lg:px-8">
-      <div className="flex h-full items-center justify-between lg:justify-center lg:gap-13">
-        <Link to="/">
-          <FaApple className="text-lg" />
+    <nav
+      ref={navRef}
+      aria-label="Main navigation"
+      className="navbar fixed left-0 top-0 z-50 w-full bg-gray-50/95 px-4 backdrop-blur lg:px-8"
+    >
+      <div className="mx-auto flex h-11 max-w-7xl items-center justify-between lg:justify-center lg:gap-4">
+        <Link
+          to="/"
+          aria-label="Apple project home"
+          onClick={closeMenus}
+          className="p-2"
+        >
+          <FaApple aria-hidden="true" className="text-lg" />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-10 px-8">
-          {menu.map((item) => (
-            <Link
-              to={item.path}
-              key={item.name}
-              className="text-sm hover:bg-white p-1 rounded-lg"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
+        <NavigationLinks className="hidden items-center justify-center gap-1 lg:flex xl:gap-2" />
 
-        {/* SEARCH */}
-        <div className="relative">
-          <button className="cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
-            <FaSearch className="text-sm" />
+        <button
+          type="button"
+          aria-label={
+            mobileOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileOpen((open) => !open)}
+          className="rounded p-2 focus-visible:outline focus-visible:outline-2 lg:hidden"
+        >
+          {mobileOpen ? (
+            <FaTimes aria-hidden="true" />
+          ) : (
+            <FaBars aria-hidden="true" />
+          )}
+        </button>
+
+        <div className="relative hidden lg:block">
+          <button
+            type="button"
+            aria-label="Open quick navigation"
+            aria-expanded={quickLinksOpen}
+            aria-controls="quick-navigation"
+            onClick={() => setQuickLinksOpen((open) => !open)}
+            className="rounded p-2 focus-visible:outline focus-visible:outline-2"
+          >
+            <FaSearch aria-hidden="true" className="text-sm" />
           </button>
-
-          {isOpen && (
-            <div className="absolute right-0 top-8 w-48 rounded-xl bg-white p-2 shadow-lg">
-              {menu.map((item) => (
-                <Link
-                  to={item.path}
-                  key={item.name}
-                  onClick={() => setIsOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-sm hover:bg-gray-100"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+          {quickLinksOpen && (
+            <NavigationLinks
+              onNavigate={closeMenus}
+              className="absolute right-0 top-10 grid w-52 rounded-xl bg-white p-2 shadow-lg"
+            />
           )}
         </div>
       </div>
+
+      {mobileOpen && (
+        <NavigationLinks
+          onNavigate={closeMenus}
+          className="grid max-h-[calc(100dvh-2.75rem)] overflow-y-auto border-t border-gray-200 bg-gray-50 px-3 py-2 lg:hidden"
+        />
+      )}
     </nav>
   );
 }

@@ -1,17 +1,11 @@
-import { useEffect } from "react";
-import gsap from "gsap";
+import PagePlaceholder from "../components/PagePlaceholder";
 
-import ProductCard from "../components/ProductCard";
-import Iphone3D from "../components/Iphone3D";
+const topics = [
+  { title: "Apple TV 4K", description: "Kategori perangkat untuk menonton hiburan di layar besar." },
+  { title: "HomePod", description: "Kategori speaker untuk pengalaman audio di rumah." },
+  { title: "Rumah terhubung", description: "Gambaran perangkat dan aksesori rumah dalam ekosistem Apple." },
+];
 
-export default function iPhone() {
-  return (
-    <main className="animate-home">
-      <section className="flex h-screen bg-white gap-10 p-10">
-        <div className=" bg-black h-100 w-50 justify-center items-center"></div>
-        <div className=" bg-black h-100 w-50 justify-center items-center"></div>
-        <div className="bg-black h-100 w-50 justify-center items-center"></div>
-      </section>
-    </main>
-  );
+export default function TvHomePage() {
+  return <PagePlaceholder eyebrow="TV & Home" title="Hiburan dan rumah" description="Jelajahi perangkat hiburan dan kategori rumah pintar." items={topics} />;
 }

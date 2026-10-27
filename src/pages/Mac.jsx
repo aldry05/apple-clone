@@ -1,6 +1,5 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
 
 import Mac3D from "../components/Mac3D";
 
@@ -8,17 +7,15 @@ import mac1 from "../assets/mac1.jpg";
 import mac2 from "../assets/mac2.jpg";
 import mac3 from "../assets/mac3.jpg";
 
-import { macAnimation } from "../animations/productAnimation";
+import { useMacPageAnimations } from "../animations/pages/mac";
 
-gsap.registerPlugin(ScrollTrigger);
+export default function MacPage() {
+  const pageRef = useRef(null);
 
-export default function App() {
-  useGSAP(() => {
-    macAnimation();
-  });
+  useMacPageAnimations(pageRef);
   return (
-    <main>
-      <section className="realtive flex min-h-screen bg-white items-center justify-center">
+    <main ref={pageRef}>
+      <section className="relative flex min-h-screen items-center justify-center bg-white">
         <div className="mac-card z-10 absolute h-[700px] w-full">
           <Mac3D />
         </div>
@@ -32,31 +29,25 @@ export default function App() {
       <section className="h-200 w-full bg-gray-100"></section>
       <div className="h-16 bg-linear-to-b from-gray-100 to-white"></div>
 
-      <section className="card-mac-section h-200 gap-5 justify-center items-center white flex">
+      <section className="card-mac-section flex min-h-[50rem] flex-wrap items-center justify-center gap-5 bg-white px-6 py-16">
         <div className="card-mac h-150 w-100 flex flex-col bg-white rounded-lg">
-          <img src={mac1} alt="" className="h-100 w-full" />
-          <h1 className="p-5 text-2xl font-semibold">MacBook Neo</h1>
-          <button className="flex justify-center items-center p-5 mx-5 bg-black h-10 w-30 rounded-full text-white">
-            buy now
-          </button>
+          <img src={mac1} alt="MacBook Neo product view" className="h-100 w-full object-cover" />
+          <h2 className="p-5 text-2xl font-semibold">MacBook Neo</h2>
+          <Link to="/store" className="mx-5 flex h-10 w-30 items-center justify-center rounded-full bg-black text-white">Explore</Link>
         </div>
         <div className="card-mac flex flex-col h-150 w-100 bg-white ">
-          <img src={mac2} alt="" className="h-100 w-full " />
-          <h1 className="p-5 text-2xl font-semibold">
+          <img src={mac2} alt="MacBook Air product view" className="h-100 w-full object-cover" />
+          <h2 className="p-5 text-2xl font-semibold">
             {" "}
             MacBook Air 13" and 15"
-          </h1>
-          <button className="flex justify-center items-center p-5 mx-5 bg-black h-10 w-30 rounded-full text-white">
-            buy now
-          </button>
+          </h2>
+          <Link to="/store" className="mx-5 flex h-10 w-30 items-center justify-center rounded-full bg-black text-white">Explore</Link>
         </div>
         <div className="card-mac flex flex-col h-150 w-100 bg-white rounded-lg">
-          <img src={mac3} alt="" className="h-100 w-full " />
-          <h1 className="p-5 text-2xl font-semibold">MacBook Pro 14 dan 16"</h1>
+          <img src={mac3} alt="MacBook Pro product view" className="h-100 w-full object-cover" />
+          <h2 className="p-5 text-2xl font-semibold">MacBook Pro 14 dan 16"</h2>
 
-          <button className="flex justify-center items-center p-5 mx-5 bg-black h-10 w-30 rounded-full text-white">
-            buy now
-          </button>
+          <Link to="/store" className="mx-5 flex h-10 w-30 items-center justify-center rounded-full bg-black text-white">Explore</Link>
         </div>
       </section>
     </main>

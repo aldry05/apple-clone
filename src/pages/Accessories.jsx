@@ -1,10 +1,27 @@
-export default function App() {
+import PagePlaceholder from "../components/PagePlaceholder";
+
+const categories = [
+  {
+    title: "iPhone",
+    description: "Casing, pengisi daya, dan aksesori untuk iPhone.",
+  },
+  {
+    title: "Mac dan iPad",
+    description: "Aksesori untuk melengkapi perangkat kerja dan kreativitas.",
+  },
+  {
+    title: "Audio dan Watch",
+    description: "Aksesori untuk perangkat audio dan Apple Watch.",
+  },
+];
+
+export default function AccessoriesPage() {
   return (
-    <main>
-      <section className="flex justify-center items-center bg-white h-screen w-full gap-10">
-        <div className=" h-120 w-100 bg-black rounded-lg hover:bg-white"></div>
-        <div className=" h-120 w-100 bg-gray-100 rounded-lg hover:bg-black"></div>
-      </section>
-    </main>
+    <PagePlaceholder
+      eyebrow="Accessories"
+      title="Aksesori"
+      description="Jelajahi aksesori berdasarkan kategori perangkat."
+      items={categories}
+    />
   );
 }

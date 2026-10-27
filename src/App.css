@@ -1,23 +1,13 @@
 @import "tailwindcss";
+@import "./animations/transitions.css";
 
-html, body {
+html,
+body {
   overflow-x: clip;
 }
 
-h1{
-    font-family: "Montserrat", sans-serif;
-
-}
-
-h2{
-    font-family: "Montserrat", sans-serif;
-}
-
-.btn{
-  transition: transform 0.3s ease;
-}
-
-.btn:hover {
-  transform: scale(1.05);
+h1,
+h2 {
+  font-family: "Montserrat", sans-serif;
 }
 
